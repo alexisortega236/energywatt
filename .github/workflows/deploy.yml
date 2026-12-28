@@ -10,7 +10,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      MAINTENANCE_MODE: "false"
+      MAINTENANCE_MODE: "true"
 
     steps:
       - name: Checkout repository
