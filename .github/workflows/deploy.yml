@@ -9,6 +9,8 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      MAINTENANCE_MODE: "true"
 
     steps:
       - name: Checkout repository
@@ -35,6 +37,12 @@ jobs:
           cp -R dist deploy/
           cp -R public deploy/
           cp -R src deploy/
+          cp previews/EnergyWatt-Vista-Previa.html deploy/maintenance.html
+          if [ "$MAINTENANCE_MODE" = "true" ]; then
+            cp deploy/maintenance.html deploy/index.html
+            cp deploy/maintenance.html deploy/catalogo.html
+            cp deploy/maintenance.html deploy/catalogo-pdf.html
+          fi
 
       - name: Deploy to HostGator via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
